@@ -407,7 +407,14 @@ contaminated_reads <- c(
   'SRR26567806',
   'SRR18078973',
   'ERR10499356',
-  'SRR8846986'
+  'SRR8846986',
+  'SRR11570338',
+  'SRR12103078',
+  'SRR16292144'
+)
+ncbi_db_issues <- c(
+  'SRR1581021',
+  'SRR30905203'
 )
 no_quality_data <- c(
   'SRR8436401',
@@ -415,13 +422,23 @@ no_quality_data <- c(
 )
 too_big <- c(
   'SRR16947702',
-  'SRR13302776'
+  'SRR13302776',
+  'SRR13610044',
+  'SRR12695259',
+  'SRR13009244',
+  'SRR15257956',
+  'SRR21384703',
+  'SRR24422571',
+  'SRR31402152',
+  'SRR3466615'
 )
 not_genomic_data <- c(
   'SRR7810662'
 )
 sample_metadata$enabled[sample_metadata$ncbi_accession %in% contaminated_reads] <- FALSE
 sample_metadata$notes[sample_metadata$ncbi_accession %in% contaminated_reads] <- 'Contaminated'
+sample_metadata$enabled[sample_metadata$ncbi_accession %in% ncbi_db_issues] <- FALSE
+sample_metadata$notes[sample_metadata$ncbi_accession %in% ncbi_db_issues] <- 'NCBI taxonomy ID mismatch; domain classification unresolved.'
 sample_metadata$enabled[sample_metadata$ncbi_accession %in% no_quality_data] <- FALSE
 sample_metadata$notes[sample_metadata$ncbi_accession %in% no_quality_data] <- 'Lacks quality scorese in FASTQ'
 sample_metadata$enabled[sample_metadata$ncbi_accession %in% too_big] <- FALSE
@@ -462,6 +479,7 @@ write_tsv(reference_metadata, file = file.path(params$output_path, "eukaryote_re
 Subsample up to the requested maximum per group. If fewer rows are available,
 all available rows in that group are retained. Taxonomy lineages are used to
 distinguish fungi, protists, and other eligible eukaryotes.
+Accessions marked contaminated, with NCBI taxonomy issues, or too big are excluded.
 
 ```{r subsample, cache=FALSE}
 sample_metadata_path <- file.path(params$output_path, "eukaryote_sample_metadata.tsv")
@@ -517,9 +535,14 @@ sample_metadata$sample_group <- map_chr(seq_len(nrow(sample_metadata)), function
 })
 
 subsample_maximums <- c(Insects = 10L, Fungi = 20L, Protists = 20L, Other = 10L)
+flagged_accessions <- unique(c(contaminated_reads, ncbi_db_issues, too_big))
 set.seed(params$random_seed)
 subsample_metadata <- imap_dfr(subsample_maximums, function(maximum, group) {
-  group_metadata <- filter(sample_metadata, sample_group == group)
+  group_metadata <- filter(
+    sample_metadata,
+    sample_group == group,
+    !(ncbi_accession %in% flagged_accessions)
+  )
   if (nrow(group_metadata) > maximum) {
     group_metadata <- slice_sample(group_metadata, n = maximum)
   }

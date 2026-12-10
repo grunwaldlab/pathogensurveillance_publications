@@ -1,5 +1,4 @@
 ref_id	ref_group_ids	ref_ncbi_accession	ref_primary_usage	ref_contextual_usage
-GCF_047948215_1	disallowed_refs	GCF_047948215.1	excluded	excluded
 GCF_026250575_1	disallowed_refs	GCF_026250575.1	excluded	excluded
 GCF_000006565_2	disallowed_refs	GCF_000006565.2	excluded	excluded
 GCF_011074885_1	disallowed_refs	GCF_011074885.1	excluded	excluded
@@ -20,7 +19,6 @@ GCF_038381095_1	disallowed_refs	GCF_038381095.1	excluded	excluded
 GCF_037043105_1	disallowed_refs	GCF_037043105.1	excluded	excluded
 GCF_048999995_1	disallowed_refs	GCF_048999995.1	excluded	excluded
 GCF_001661255_1	disallowed_refs	GCF_001661255.1	excluded	excluded
-GCF_001856785_1	disallowed_refs	GCF_001856785.1	excluded	excluded
 GCF_002204515_2	disallowed_refs	GCF_002204515.2	excluded	excluded
 GCF_004355905_1	disallowed_refs	GCF_004355905.1	excluded	excluded
 GCF_024364675_1	disallowed_refs	GCF_024364675.1	excluded	excluded
@@ -48,10 +46,7 @@ GCF_000182925_2	disallowed_refs	GCF_000182925.2	excluded	excluded
 GCF_026262505_1	disallowed_refs	GCF_026262505.1	excluded	excluded
 GCF_000150735_1	disallowed_refs	GCF_000150735.1	excluded	excluded
 GCF_048542155_1	disallowed_refs	GCF_048542155.1	excluded	excluded
-GCF_018691715_1	disallowed_refs	GCF_018691715.1	excluded	excluded
-GCF_036711975_1	disallowed_refs	GCF_036711975.1	excluded	excluded
 GCF_900002375_2	disallowed_refs	GCF_900002375.2	excluded	excluded
-GCF_016802725_1	disallowed_refs	GCF_016802725.1	excluded	excluded
 GCF_056956725_1	disallowed_refs	GCF_056956725.1	excluded	excluded
 GCF_000835555_1	disallowed_refs	GCF_000835555.1	excluded	excluded
 GCF_030867785_1	disallowed_refs	GCF_030867785.1	excluded	excluded
@@ -85,15 +80,12 @@ GCF_932276165_2	disallowed_refs	GCF_932276165.2	excluded	excluded
 GCF_000648675_2	disallowed_refs	GCF_000648675.2	excluded	excluded
 GCF_000165365_1	disallowed_refs	GCF_000165365.1	excluded	excluded
 GCF_000981445_1	disallowed_refs	GCF_000981445.1	excluded	excluded
-GCF_026914185_1	disallowed_refs	GCF_026914185.1	excluded	excluded
-GCF_018135715_1	disallowed_refs	GCF_018135715.1	excluded	excluded
 GCF_019049425_1	disallowed_refs	GCF_019049425.1	excluded	excluded
 GCF_021365365_1	disallowed_refs	GCF_021365365.1	excluded	excluded
 GCF_029169275_2	disallowed_refs	GCF_029169275.2	excluded	excluded
 GCF_028408465_1	disallowed_refs	GCF_028408465.1	excluded	excluded
 GCF_001664035_1	disallowed_refs	GCF_001664035.1	excluded	excluded
 GCF_947172395_1	disallowed_refs	GCF_947172395.1	excluded	excluded
-GCF_025532065_1	disallowed_refs	GCF_025532065.1	excluded	excluded
 GCF_037102585_1	disallowed_refs	GCF_037102585.1	excluded	excluded
 GCF_014805625_2	disallowed_refs	GCF_014805625.2	excluded	excluded
 GCF_020184175_1	disallowed_refs	GCF_020184175.1	excluded	excluded
